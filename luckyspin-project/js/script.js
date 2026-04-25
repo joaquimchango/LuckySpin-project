@@ -55,7 +55,10 @@ let won = game.checkWonJackpot(game.randomSets)
 console.log(won)
 if (won === true ){
 
-setTimeout(() =>{confetti()
+setTimeout(() =>{
+ 
+  confetti()
+
 
   score.totalGain += score.betAmount
   game.scoreboard.innerText = `${score.totalGain}`
@@ -121,8 +124,8 @@ retryBtn.addEventListener("click", ()=>{
 /* game.resetGame() */
 
 score = new Score(0, 1000, 100)
-game = new Game()
 game.resetGame()
+spinsLeft.innerText = `${game.numberOfSpins}`
 selector.innerText = `${score.betAmount}`
 selector.setAttribute("value", `${score.betAmount}`)
 balanceAmt.innerText = `${score.balance}`
@@ -139,8 +142,8 @@ playAgain.addEventListener("click", ()=>{
  location.reload()
 })
 
+
+
+
 }
-
-
-
 
