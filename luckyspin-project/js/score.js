@@ -22,7 +22,6 @@ calculateJackpot(isJackpot,betAmount, multiplier) {
 
   scoreboard.innerText = `${this.totalGain}`
 
-
 }
 
 

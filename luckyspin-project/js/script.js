@@ -6,6 +6,8 @@ window.onload = function(){
   const spinSlotsButton = document.querySelector("#spin-btn") 
   /* const endGameButton  */
   const playAgain = document.getElementById("play-again-btn")
+  const exitGame = document.getElementById("exit-btn")
+  const retryBtn = document.getElementById("retry-btn")
   
   /* The quantity seletor with the bet amount  */
   const selector =  document.getElementById("bet-amount");
@@ -13,6 +15,9 @@ window.onload = function(){
   const decrement = document.getElementById("decrement")
   const balanceAmt = document.getElementById("balance")
  const buySpins = document.getElementById("buy-spins-btn")
+  const recentGains = document.querySelector("#gains")
+  const spinsLeft = document.getElementById("spins-left")
+  const topNav = document.querySelector("#top-nav")
   
 game = new Game()
 score = new Score(0, 1000, 100)
@@ -25,7 +30,7 @@ balanceAmt.innerText = `${score.balance}`
 startButton.addEventListener("click", ()=>{
 
 
-
+topNav.style.display = "flex"
 game.startGame()
 
 })
@@ -49,15 +54,25 @@ console.log("sets:",game.randomSets)
 let won = game.checkWonJackpot(game.randomSets)
 console.log(won)
 if (won === true ){
-confetti()
 
-game.score += score.betAmount
-game.scoreboard.innerText = `${game.score}`
-score.totalGain = game.betAmount
+setTimeout(() =>{confetti()
+
+  score.totalGain += score.betAmount
+  game.scoreboard.innerText = `${score.totalGain}`
+  
+
+  score.calculateJackpot(true, score.betAmount, 10)
+  score.addBalance()
+  recentGains.innerText = `${score.recentGains}$`
+
+}, 2000);
+
+
 
 }else if (won === false && score.balance < score.betAmount + 100){
 game.gameOver()
-
+spinsLeft.innerText = `${game.numberOfSpins}`
+retryBtn.innerText = `Try again (X${game.numberOfSpins} left)`
 
 }
 
@@ -79,9 +94,10 @@ spinSlotsButton.innerText = "STOP"}
 
 
 increment.addEventListener("click", ()=>{
-if (score.balance > score.betAmount){score.betAmount += 100
+if (score.balance > score.betAmount+100){score.betAmount += 100
 selector.innerText = `${score.betAmount}`
 selector.setAttribute("value", `${score.betAmount}`) }
+else{ alert("Minimum balance is 100$") }
 })
 
 decrement.addEventListener("click", ()=>{
@@ -100,19 +116,31 @@ score.addBalance()
 })
 
 
-playAgain.addEventListener("click", ()=>{
+retryBtn.addEventListener("click", ()=>{
 
 /* game.resetGame() */
 
 score = new Score(0, 1000, 100)
 game = new Game()
 game.resetGame()
-
+selector.innerText = `${score.betAmount}`
+selector.setAttribute("value", `${score.betAmount}`)
+balanceAmt.innerText = `${score.balance}`
+if (game.numberOfSpins === 0)retryBtn.disabled = true 
 })
 
 
+exitGame.addEventListener("click", ()=>{
+  game.endGame(score.totalGain)
+})
 
+playAgain.addEventListener("click", ()=>{
+
+ location.reload()
+})
 
 }
+
+
 
 

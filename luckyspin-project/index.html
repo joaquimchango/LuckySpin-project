@@ -19,10 +19,11 @@
   <main>
     <div id="top-nav">
       <div class="profile">
-      <div class="avatar"><img src="assets/avatar.png" alt="Lucky Spin Logo" id="game-logo"></div>
+      <div class="avatar"><img src="images/avatar.png" alt="Lucky Spin Logo" id="game-logo"></div>
       <div class="username">Player1</div>  
       </div>
-      <div class="settings"><img src="assets/settings.png" alt="Settings" id="settings-icon"></div>
+      <div class="settings"><label>Tokens left: </label><span id="spins-left">0</span>
+      </div>
     </div>
 
     <div id="game-intro">
@@ -37,24 +38,40 @@
     </div>
     <div id="game-screen">
       <div id="overlay">
-        <div class="title"><span>YOU LOST!</span>
+        <div class="title" ><span>YOU LOST!</span>
         <p class="ending-text">Better luck next time! <br>Try again to win big!</p>
         </div>
         <button id="exit-btn">Exit</button>
-        <button id="play-again-btn">Try Again</button>
+        <button id="retry-btn">Try Again</button>
       </div>
       <div id="game-container">
         <div id="scoreboard">
-         <div> <label>Current jackpot</label><span id="score">0</span></div>
+          <div> 
+          <label>Current jackpot</label>
+          <div id="score">$0</div>
+          </div>
+          <div>
+          <label>Recent win</label>
+          <div>Player1</div>
+          <div id="gains">+$0</div>
+          </div>
         </div>
           <div id ="spin-machine">
               <div id="slots-container">
 
               <div class="slot-inner">
                 <div class="slots ">
+                  <div class="initial"> <div class="title">LUCKY <span>SPIN</span></div> </div>
                 </div>
-                <div class="slots spin"></div>
-                <div class="slots"></div>
+                <div class="slots">
+                  <div class="initial">
+                     <div class="title">LUCKY <span>SPIN</span>
+                     </div> 
+                </div>
+                </div>
+                <div class="slots">
+                  <div class="initial"> <div class="title">LUCKY <span>SPIN</span></div> </div>
+                </div>
               </div>
               <!-- Wheel segments will be generated here -->
               <div class="segment"></div>
@@ -64,7 +81,7 @@
                 <div class="left-controls">
                   <div class="balance">
                   <label>Balance:</label>
-                  <div><span id="balance">0</span></div>
+                  <div><span id="balance" class="amount">0</span></div>
                   </div>
                   <button id="buy-spins-btn">Buy more Spins</button>
                   <div class="helper-text">Each spins costs 100€</div>
@@ -73,9 +90,9 @@
                 <div id="result-container">
                   <label></label>
                   <div id="qty-controls">
-                      <div id="decrement">-</div>
-                      <div id="bet-amount">0</div>
-                      <div id="increment">+</div>
+                      <div id="decrement" class="qty-btn">-</div>
+                      <div id="bet-amount" class="balance">0</div>
+                      <div id="increment" class="qty-btn">+</div>
                   </div>
                 </div>
               </div>
@@ -87,11 +104,10 @@
 
 
     <div id="game-end-screen">
-      <h1>Congratulations!</h1>
-      <p id="final-score">
-        You won <span id="score-value"></span> points!
-        Cash prize is <span id="cash-prize"></span> dollars!
-      </p>
+      <div class="title" >YOU WON 
+        <p><span id="winning-amount">0</span></p>
+      </div>
+      <div class="ending-text"> Claim your winnings and try again for even bigger prizes!</div>
       <button id="play-again-btn">Play Again</button>
     </div>
   </main>
